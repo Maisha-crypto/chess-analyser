@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><script>if (location.protocol === "file:") location.replace("http://127.0.0.1:8766/" + location.hash);</script><title>Board Notes · Chess study</title><link rel="stylesheet" href="./style.css?v=voice-1"></head>
+<body><header><a class="brand" href="#home" aria-label="Board Notes home" title="Home"><b aria-hidden="true">♞</b> Board Notes</a><button id="libraryBtn">Game library</button></header>
+<main id="home">
+<section class="home-banner">
+<h1>What would you<br>like to study?</h1>
+<div class="board-art" aria-hidden="true"><i>♞</i><i>♟</i><i>♙</i><i>♗</i></div>
+</section>
+<div class="choices">
+<a href="#openings" class="choice opening"><i class="tile-art" aria-hidden="true">♘</i><strong>Learn an opening</strong><span>Choose a line and a colour. Play your moves while the trainer plays the replies.</span></a>
+<a href="#review" class="choice review"><i class="tile-art" aria-hidden="true">♜</i><strong>Review a game</strong><span>Replay your current game and explore the positions Stockfish picks for you.</span></a>
+<a href="#practice" class="choice practice"><i class="tile-art" aria-hidden="true">♗</i><strong>Practice a position</strong><span>Play from the current board with hints and explanations.</span></a>
+<button id="homeLibrary" class="choice library"><i class="tile-art" aria-hidden="true">♟</i><strong>Import or open a game</strong><span>Choose a saved game, sync Chess.com games, or import a PGN.</span></button>
+</div></main>
+<main id="study" hidden><div class="top"><div><small>PERSONAL CHESS STUDY</small><h1>Analysis board</h1></div><button id="importBtn" class="green">Import games</button></div>
+<section class="workspace"><div><div class="player" id="opponent"></div><div id="board" role="group" aria-label="Chessboard"></div><div class="player" id="player"></div>
+<div class="transport"><button id="prev">Previous</button><span id="position"></span><button id="next">Next</button></div></div>
+<aside><nav><button id="reviewTab">Game review</button><button id="practiceTab">Practice</button><button id="openingTab">Openings</button></nav><div id="panel"></div><div id="voiceControls" hidden><label><input id="voiceToggle" type="checkbox"> Read suggested moves aloud</label><label>Reader voice <select id="readerVoice"></select></label><button id="repeatMove" type="button" disabled>Read again</button><span id="voiceStatus" role="status"></span></div></aside></section></main>
+<dialog id="library"><div class="dialogHead"><h2>Game library</h2><button class="close">Close</button></div><label for="username">Chess.com username</label><form id="connect"><input id="username" required maxlength="50" value="MaishaSam"><button class="green">Sync games</button></form><p id="syncStatus" role="status"></p><h3>Saved games</h3><div id="games"></div><hr><label for="pgn">Import a finished game</label><textarea id="pgn" rows="4" placeholder="Paste a Chess.com PGN"></textarea><div class="actions"><button id="pasteBtn">Import PGN</button><label class="file">Open PGN file<input type="file" id="file" accept=".pgn,text/plain"></label></div><p id="importStatus" role="status"></p></dialog>
+<dialog id="promote"><h2>Promote pawn</h2><div id="pieces"></div><button class="close">Cancel</button></dialog><script type="module" src="./app.js?v=practice-3"></script></body></html>
+
+
+
